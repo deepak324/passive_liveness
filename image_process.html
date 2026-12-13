@@ -7517,7 +7517,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="M507-Methods-of-Prediction-%E2%80%93-Individual-Project">M507 Methods of Prediction – Individual Project<a class="anchor-link" href="#M507-Methods-of-Prediction-%E2%80%93-Individual-Project">¶</a></h1><h1 id="Project-Title:-Face-Liveness-Detection-for-Secure-Attendance-Systems">Project Title: Face Liveness Detection for Secure Attendance Systems<a class="anchor-link" href="#Project-Title:-Face-Liveness-Detection-for-Secure-Attendance-Systems">¶</a></h1><p><strong>Student:</strong> Deepak Sindhu</p>
+<h1 id="M507A-Methods-of-Prediction-%E2%80%93-Individual-Project">M507A Methods of Prediction – Individual Project<a class="anchor-link" href="#M507A-Methods-of-Prediction-%E2%80%93-Individual-Project">¶</a></h1><h1 id="Project-Title:-Face-Liveness-Detection-for-Secure-Attendance-Systems">Project Title: Face Liveness Detection for Secure Attendance Systems<a class="anchor-link" href="#Project-Title:-Face-Liveness-Detection-for-Secure-Attendance-Systems">¶</a></h1><p><strong>Student:</strong> Deepak Sindhu</p>
+<p><strong>Student Id:</strong> GH1056312</p>
 <p><strong>Dataset:</strong> OULU-NPU Face Anti-Spoofing Dataset</p>
 <p><strong>Link:</strong> <a href="https://www.kaggle.com/datasets/mizaku/oulu-npu-test">https://www.kaggle.com/datasets/mizaku/oulu-npu-test</a></p>
 <p><strong>GitHub</strong>: <a href="https://github.com/deepak324/passive_liveness/tree/final">https://github.com/deepak324/passive_liveness/tree/final</a></p>
@@ -9111,7 +9112,8 @@ ROC-AUC (Real class): 0.9979
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Test-Results">Test Results<a class="anchor-link" href="#Test-Results">¶</a></h3><p>MobileNetV2 E10 achieved 98.05% test accuracy, 0.9700 macro-F1 and 0.9979 ROC-AUC. The fake and real F1-scores were 0.9877 and 0.9524, respectively.</p>
+<h3 id="Test-Results">Test Results<a class="anchor-link" href="#Test-Results">¶</a></h3><p>The model assigned  average real probability of 3.25% to Fake images and 94.46% to Genuine images, showed good gap between both classes.</p>
+<p>MobileNetV2 E10 achieved 98.05% test accuracy, 0.9700 macro-F1 and 0.9979 ROC-AUC. The fake and real F1-scores were 0.9877 and 0.9524, respectively.</p>
 </div>
 </div>
 </div>
@@ -9866,7 +9868,7 @@ weighted avg       0.64      0.80      0.71       256
 <h3 id="7.2-Explainability">7.2 Explainability<a class="anchor-link" href="#7.2-Explainability">¶</a></h3><p>The models were trained on the visual patterns of the training images to differentiate Fake and Real faces. But no explainability method was adopted to determine the regions of the image that affected their predictions. This significantly hampers the ability to understand individual model decisions. Future work will involve using Grad-CAM or attention visualisation to provide explanations of model predictions and gain transparency.</p>
 <h3 id="7.3-Business-Implications-and-Recommendations">7.3 Business Implications and Recommendations<a class="anchor-link" href="#7.3-Business-Implications-and-Recommendations">¶</a></h3><p>MobileNetV2 may be a starting point for introducing a liveness detector to an attendance system based on face recognition. It could help to stop false attendance attempts with printed pictures or pictures on their screens. It shouldn't be the only security measure, though. Before practical deployment further testing with new participants, new lighting conditions and additional spoofing methods is required.</p>
 <h3 id="7.4-Limitations-and-Future-Work">7.4 Limitations and Future Work<a class="anchor-link" href="#7.4-Limitations-and-Future-Work">¶</a></h3><p>The data set has a small number of images and is more with Fake images compared to Real images. Images might also have been split randomly at the image level, which could also have resulted in images within the same subject or session appearing in different sets. The project is not an identity verification or liveness detection project based on video. Further work needs to include subject independent testing, a wider range of samples of the spoofing and assessment on mobile devices.</p>
-<h3 id="7.5-Overall-Conclusion">7.5 Overall Conclusion<a class="anchor-link" href="#7.5-Overall-Conclusion">¶</a></h3><p>In this experiment, the lightweight ViT did not perform as well as MobileNetV2. It is based on the high test accuracy and macro-F1 score in this dataset, which shows that transfer learning worked well for this data. These results should be regarded, however, as an initial experimental result and not as a proof of reliability in the real world. Independent subjects testing and practical attendance in an environment of practice is still needed.</p>
+<h3 id="7.5-Overall-Conclusion">7.5 Overall Conclusion<a class="anchor-link" href="#7.5-Overall-Conclusion">¶</a></h3><p>In this experiment, MobileNetV2 outperforms as comapred to light-weight Vision Transformer. MobileNetV2 correctly classified 98.05% of its test images and ViT correctly classified all test images as Fake, with a macro-F1 score of 0.9700 and 0.4435 respectively. Based on the outcome, it was found that the model of the transfer learning showed better performance with this dataset. These results are preliminary, however, and need to be tested in an actual attendance system to establish reliability. Additional independent subjects and attendance tests should be conducted.</p>
 </div>
 </div>
 </div>
@@ -9954,24 +9956,16 @@ weighted avg       0.64      0.80      0.71       256
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="References">References<a class="anchor-link" href="#References">¶</a></h1><ol>
-<li>Boulkenafet et al. (2017) – Original OULU-NPU dataset research.</li>
-</ol>
+<h1 id="References">References<a class="anchor-link" href="#References">¶</a></h1><p>Boulkenafet et al. (2017) – Original OULU-NPU dataset research.</p>
 <p>Z. Boulkenafet, J. Komulainen, L. Li, X. Feng and A. Hadid. A mobile face presentation attack database with real-world variations (2017) IEEE 12th International Conference on Automatic Face and Gesture Recognition (FG 2017), pp. 612–618. Available at: <a href="https://doi.org/10.1109/FG.2017.77">https://doi.org/10.1109/FG.2017.77</a>.
 sites.google.com+1</p>
-<ol start="2">
-<li>Sandler et al. (2018) – MobileNetV2 architecture.</li>
-</ol>
+<p>Sandler et al. (2018) – MobileNetV2 architecture.</p>
 <p>Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. and Chen, L.C. (2018) ‘MobileNetV2: Inverted residuals and linear bottlenecks', Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 4510–4520. Available at: <a href="https://doi.org/10.1109/CVPR.2018.00474">https://doi.org/10.1109/CVPR.2018.00474</a>.
 Open Access CVF+1</p>
-<ol start="3">
-<li>Dosovitskiy et al (2021): Vision Transformer architecture.</li>
-</ol>
+<p>Dosovitskiy et al (2021): Vision Transformer architecture.</p>
 <p>Dosovitskiy, A., et al. (2021) ‘An image is worth 16x16 words: Transformers for image recognition at scale', International Conference on Learning Representations (ICLR). Available at: <a href="https://arxiv.org/abs/2010.11929">https://arxiv.org/abs/2010.11929</a>.
 Google Research+1</p>
-<ol start="4">
-<li>Selvaraju et al. (2017) – Grad-CAM Explainability Technique.</li>
-</ol>
+<p>Selvaraju et al. (2017) – Grad-CAM Explainability Technique.</p>
 <p>Selvaraju, R.R. et al. (2017) ‘Grad-CAM: Visual explanations from deep networks via gradient-based localization’, IEEE International Conference on Computer Vision (ICCV). 618–626.
 Orbilu</p>
 </div>
