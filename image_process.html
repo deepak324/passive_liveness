@@ -7579,7 +7579,7 @@ a.anchor-link {
 <h1 id="1.-Problem-Statement">1. Problem Statement<a class="anchor-link" href="#1.-Problem-Statement">¶</a></h1><h3 id="1.1-Business-Problem">1.1 Business Problem<a class="anchor-link" href="#1.1-Business-Problem">¶</a></h3><p>There are spoofing attacks that can be made with a face-based attendance system that involve a printout of a photograph or a video played on a mobile phone rather than the actual face. This can result in incorrect attendance log. The project is about identifying fake/reality faces by a face image.</p>
 <h3 id="1.2-In-what-ways-is-it-important?">1.2 In what ways is it important?<a class="anchor-link" href="#1.2-In-what-ways-is-it-important?">¶</a></h3><p>Detecting fake face images can add an extra security layer to attendance systems. It can help minimise attendance fraud and make attendance more reliable. Liveness detection, however, is not enough to prove someone's identity.</p>
 <h3 id="1.3-Dataset-Selection">1.3 Dataset Selection<a class="anchor-link" href="#1.3-Dataset-Selection">¶</a></h3><p>For this project, the OULU-NPU Face Anti-Spoofing dataset chosen from the Kaggle repository. It has 1,701 labeled images: 1,358 Fake images and 343 Real images. The dataset contains example images of real faces and fake faces which can be used for training and testing a binary image classification model.</p>
-<h3 id="1.4-Project-Objective">1.4 Project Objective<a class="anchor-link" href="#1.4-Project-Objective">¶</a></h3><p>As a data scientist, my goal is to create a deep learning model with MobileNetV2 to predict whether a face image is Fake or Real. Images are scaled down to 224 × 224 size and split into training, validation and testing sets. Accuracy, macro-F1, precision, recall and ROC-AUC are used for evaluating the performance of the model.</p>
+<h3 id="1.4-Project-Objective">1.4 Project Objective<a class="anchor-link" href="#1.4-Project-Objective">¶</a></h3><p>As a machine learning engineer, my goal is to make a face liveness detection model based on MobileNetV2 and a light-weight Vision Transformer. The models has to predict whether a face image is Fake or Real in front of camera and performance of the models are compared based on evaluation metrics.</p>
 </div>
 </div>
 </div>
@@ -7651,7 +7651,6 @@ a.anchor-link {
         <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span>
     <span class="p">)</span>
 
-    <span class="c1"># Divide remaining 30% equally</span>
     <span class="n">image_vald</span><span class="p">,</span> <span class="n">image_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
         <span class="n">left_imgs</span><span class="p">,</span>
         <span class="n">test_size</span><span class="o">=</span><span class="mf">0.50</span><span class="p">,</span>
@@ -7728,9 +7727,9 @@ Testing: 52
     <span class="n">splet_pth</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">splet_pth</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">splet_pth</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Folder not found: </span><span class="si">{</span><span class="n">splet_pth</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">clss_dire</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">splet_pth</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()):</span>
-        <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">clss_dire</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">p</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">IMAGE_EXTS</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">clss_dire</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">pc</span> <span class="k">for</span> <span class="n">pc</span> <span class="ow">in</span> <span class="n">splet_pth</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()</span> <span class="k">if</span> <span class="n">pc</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()):</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">pc</span> <span class="ow">in</span> <span class="n">clss_dire</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">pc</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">and</span> <span class="n">pc</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">IMAGE_EXTS</span><span class="p">)</span>
         <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"split"</span><span class="p">:</span> <span class="n">splet_pth</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">:</span> <span class="n">clss_dire</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">:</span> <span class="n">count</span><span class="p">})</span>
     <span class="k">return</span> <span class="n">rows</span>
 
@@ -7923,7 +7922,7 @@ Testing: 52
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">IMG_SIZE</span> <span class="o">=</span> <span class="mi">224</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">IMGE_SIZ</span> <span class="o">=</span> <span class="mi">224</span>
 <span class="n">BATCH_SIZE</span> <span class="o">=</span> <span class="mi">32</span>
 
 <span class="n">traen_datagen_aug</span> <span class="o">=</span> <span class="n">ImageDataGenerator</span><span class="p">(</span>
@@ -7942,7 +7941,7 @@ Testing: 52
     <span class="n">tran_datagn</span> <span class="o">=</span> <span class="n">traen_datagen_aug</span> <span class="k">if</span> <span class="n">use_augmentation</span> <span class="k">else</span> <span class="n">traen_datagn_plain</span>
     <span class="n">traen</span> <span class="o">=</span> <span class="n">tran_datagn</span><span class="o">.</span><span class="n">flow_from_directory</span><span class="p">(</span>
         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_base</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">),</span>
-        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMG_SIZE</span><span class="p">,</span> <span class="n">IMG_SIZE</span><span class="p">),</span>
+        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMGE_SIZ</span><span class="p">,</span> <span class="n">IMGE_SIZ</span><span class="p">),</span>
         <span class="n">class_mode</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
         <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -7950,14 +7949,14 @@ Testing: 52
     <span class="p">)</span>
     <span class="n">vali</span> <span class="o">=</span> <span class="n">eval_datagn</span><span class="o">.</span><span class="n">flow_from_directory</span><span class="p">(</span>
         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_base</span><span class="p">,</span> <span class="s2">"val"</span><span class="p">),</span>
-        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMG_SIZE</span><span class="p">,</span> <span class="n">IMG_SIZE</span><span class="p">),</span>
+        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMGE_SIZ</span><span class="p">,</span> <span class="n">IMGE_SIZ</span><span class="p">),</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
         <span class="n">class_mode</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span>
         <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
     <span class="n">tst</span> <span class="o">=</span> <span class="n">eval_datagn</span><span class="o">.</span><span class="n">flow_from_directory</span><span class="p">(</span>
         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">dir_base</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">),</span>
-        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMG_SIZE</span><span class="p">,</span> <span class="n">IMG_SIZE</span><span class="p">),</span>
+        <span class="n">target_size</span><span class="o">=</span><span class="p">(</span><span class="n">IMGE_SIZ</span><span class="p">,</span> <span class="n">IMGE_SIZ</span><span class="p">),</span>
         <span class="n">class_mode</span><span class="o">=</span><span class="s2">"binary"</span><span class="p">,</span>
         <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
         <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span>
@@ -8049,7 +8048,7 @@ Fake label: 0 | Real label: 1
 
 <span class="k">def</span><span class="w"> </span><span class="nf">create_model</span><span class="p">(</span><span class="n">dropout</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">dense_units</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">learning_rate</span><span class="o">=</span><span class="mf">1e-3</span><span class="p">,</span> <span class="n">trainable_tail</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
     <span class="n">backbone</span> <span class="o">=</span> <span class="n">MobileNetV2</span><span class="p">(</span>
-        <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="n">IMG_SIZE</span><span class="p">,</span> <span class="n">IMG_SIZE</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="n">IMGE_SIZ</span><span class="p">,</span> <span class="n">IMGE_SIZ</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
         <span class="n">weights</span><span class="o">=</span><span class="s2">"imagenet"</span><span class="p">,</span>
         <span class="n">include_top</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
@@ -8088,7 +8087,7 @@ Fake label: 0 | Real label: 1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Result-Interpretation">Result Interpretation<a class="anchor-link" href="#Result-Interpretation">¶</a></h3><p>In MobileNetV2, ImageNet-pretrained features are used to make predictions with a new Fake/Real classification head. Different layers are added like global average pooling, dense layers and dropout . The model is trained with Adam and binary cross-entropy during the training phase and hyperparameters are varied during the experimental phase, along with fine-tuning of selected backbone layers.</p>
+<h3 id="Result-Interpretation">Result Interpretation<a class="anchor-link" href="#Result-Interpretation">¶</a></h3><p>In MobileNetV2, ImageNet-pretrained features are used to make predictions with a new Fake/Real classification head. Different layers are added like global average pooling, dense layers and dropout . Model has trained with Adam and binary cross-entropy during the training phase and hyperparameters are varied during the experimental phase, along with fine-tuning of selected backbone layers.</p>
 </div>
 </div>
 </div>
@@ -9573,8 +9572,7 @@ Restoring model weights from the end of the best epoch: 2.
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Evaluate the ViT model</span>
-<span class="n">val_gen_VT</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">val_gen_VT</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 
 <span class="n">val_prob_VT</span> <span class="o">=</span> <span class="n">modl_VT</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
     <span class="n">val_gen_VT</span><span class="p">,</span>
